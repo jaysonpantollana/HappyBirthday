@@ -28,11 +28,11 @@
     }
 
     .flower-garden {
-        height: 280px;
+        height: 220px;
     }
 
-    .flower-garden > div {
-        transform: translateX(-50%) scale(0.8);
+    .garden-flower {
+        transform: translateX(-50%) scale(0.7) !important;
     }
 
     .music-controls {
@@ -152,11 +152,11 @@
 
     /* Flower Garden */
     .flower-garden {
-        height: 220px;
+        height: 180px;
     }
 
-    .flower-garden > div {
-        transform: translateX(-50%) scale(0.55);
+    .garden-flower {
+        transform: translateX(-50%) scale(0.5) !important;
     }
 
     /* Floating Decorations */

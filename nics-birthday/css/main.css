@@ -576,40 +576,21 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 350px;
+    height: 280px;
     z-index: 50;
     pointer-events: none;
     overflow: visible;
 }
 
-.flower-garden svg {
-    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
-}
-
-.flower-garden svg text {
-    pointer-events: none;
-}
-
-/* Stem stroke-dash animation handled by JS */
-.stem-anim {
-    stroke-dasharray: 200;
-    stroke-dashoffset: 200;
-}
-
-/* Gentle sway for bloomed flowers */
+/* Sway animation for bloomed flowers */
 @keyframes flowerSway {
-    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
-    50% { transform: translateX(-50%) rotate(2deg); }
+    0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+    50% { transform: translateX(-50%) rotate(3deg); }
 }
 
-.flower-garden > div {
-    animation: flowerSway 4s ease-in-out infinite;
+.garden-flower {
+    will-change: transform;
 }
-
-.flower-garden > div:nth-child(2) { animation-delay: 0.5s; }
-.flower-garden > div:nth-child(3) { animation-delay: 1s; }
-.flower-garden > div:nth-child(4) { animation-delay: 1.5s; }
-.flower-garden > div:nth-child(5) { animation-delay: 2s; }
 
 /* ========== FLOATING DECORATIONS ========== */
 .floating-decorations {
