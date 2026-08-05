@@ -1,0 +1,42 @@
+- generic [ref=e1]:
+  - button "Tap to enter and play music" [active]:
+    - generic: 🎀
+    - heading "For Nics" [level=2]
+    - paragraph: Tap anywhere to enter
+  - generic:
+    - generic: 💖
+    - generic: ✨
+    - generic: 💖
+    - generic: 💖
+    - generic: 💖
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - heading "Happy Birthday, Nics!" [level=1] [ref=e8]: Happy Birthday,Nics!
+      - generic [ref=e9]: 🎀 🎀 🎀
+      - generic [ref=e10]: Ma
+    - region "Animated flower garden" [ref=e11]:
+      - generic:
+        - generic: 🌹
+        - generic: 🌷
+        - generic: 🌺
+        - generic: 🌼
+        - generic: 🌹
+        - generic: 🌷
+        - generic: 🌺
+        - generic: 🪻
+        - generic: 🌹
+        - generic: 🌷
+        - generic: 🌺
+        - generic: 🪻
+        - generic: 🌼
+        - generic: 🌹
+        - generic: 🌷
+        - generic: 🌺
+        - generic: 🌼
+        - generic: 🌹
+        - generic: 🌷
+    - generic [ref=e12]:
+      - heading "A Little Note For You" [level=2] [ref=e13]
+      - paragraph [ref=e14]: Dear Nics, On this special day, I just want you to know how wonderful you are. Your kindness lights up every room, your smile makes the world a better place, and your friendship is the greatest gift anyone could ask for. It's been so much fun playing pickleball with you, and it was such an amazing experience playing alongside you in LICTSAA 2026. I am so happy that we won the tournament together! May this year bring you endless joy, beautiful adventures, and all the love your heart can hold. You deserve every bit of happiness and more. Happy Birthday, beautiful! 🌸
+    - button "✨ Click for a Surprise! ✨" [ref=e16] [cursor=pointer]
+    - generic [ref=e17]: Made with 💗 for Nics
