@@ -500,7 +500,7 @@ body {
 <body>
 
 <!-- Tap-to-play overlay (browser autoplay policy) -->
-<div class="tap-overlay" id="tapOverlay" role="button" tabindex="0" aria-label="Tap to enter and play music">
+<div class="tap-overlay hidden" id="tapOverlay" role="button" tabindex="0" aria-label="Tap to enter and play music">
   <div class="tap-heart" aria-hidden="true">🎀</div>
   <h2>For Nics</h2>
   <p>Tap anywhere to enter</p>
@@ -517,7 +517,7 @@ body {
 
 <!-- Audio -->
 <audio id="bgMusic" loop preload="auto">
-  <source src="nics-birthday/music/Olivia%20Rodrigo%20-%20honeybee%20(Lyrics).mp3" type="audio/mpeg">
+  <source src="nics-birthday/music/Olivia%20Rodrigo%20-%20honeybee%20%28Lyrics%29.mp3" type="audio/mpeg">
 </audio>
 
 <!-- Main Content -->
@@ -589,29 +589,50 @@ body {
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ═══════════════════════════════════════════════
-//  TAP-TO-PLAY OVERLAY (browser autoplay policy)
+//  MUSIC AUTOPLAY
 // ═══════════════════════════════════════════════
 const tapOverlay = document.getElementById('tapOverlay');
 const bgMusic = document.getElementById('bgMusic');
 let musicStarted = false;
 
-function enterSite() {
-  if (tapOverlay.classList.contains('hidden')) return;
-  tapOverlay.classList.add('hidden');
-  if (!musicStarted) {
-    bgMusic.load();
-    bgMusic.play().then(() => { 
-      musicStarted = true; 
-      console.log('Music playing');
-    }).catch((e) => { 
-      console.log('Music error:', e); 
+function showPlayButton() {
+  let btn = document.getElementById('playMusicBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'playMusicBtn';
+    btn.innerHTML = '🎵 Click to Play Music';
+    btn.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;border:none;padding:14px 28px;border-radius:30px;font-size:1rem;font-family:Quicksand,sans-serif;cursor:pointer;z-index:9999;box-shadow:0 4px 20px rgba(255,105,180,0.4);animation:pulseGlow 2s ease-in-out infinite;';
+    document.body.appendChild(btn);
+    btn.addEventListener('click', () => {
+      bgMusic.play().then(() => {
+        musicStarted = true;
+        btn.remove();
+      }).catch(() => {});
     });
   }
 }
 
-tapOverlay.addEventListener('click', enterSite);
+function tryPlayMusic() {
+  bgMusic.play().then(() => {
+    musicStarted = true;
+    console.log('Music playing');
+  }).catch((e) => {
+    console.log('Autoplay blocked:', e);
+    showPlayButton();
+  });
+}
+
+window.addEventListener('load', () => {
+  setTimeout(tryPlayMusic, 500);
+});
+
+tapOverlay.addEventListener('click', () => {
+  if (tapOverlay.classList.contains('hidden')) return;
+  tapOverlay.classList.add('hidden');
+  if (!musicStarted) tryPlayMusic();
+});
 tapOverlay.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterSite(); }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapOverlay.click(); }
 });
 
 // ═══════════════════════════════════════════════
@@ -705,7 +726,14 @@ tapOverlay.addEventListener('keydown', (e) => {
   if (prefersReducedMotion) return;
   const container = document.getElementById('floatingDeco');
   const items = ['💖','💗','✨','⭐'];
+  const MAX_ELEMENTS = 10;
+  let currentElements = [];
+  
   function createFloat(startPos) {
+    if (currentElements.length >= MAX_ELEMENTS) {
+      const old = currentElements.shift();
+      if (old && old.parentNode) old.remove();
+    }
     const el = document.createElement('div');
     el.className = 'float-item';
     el.textContent = items[Math.floor(Math.random() * items.length)];
@@ -714,17 +742,19 @@ tapOverlay.addEventListener('keydown', (e) => {
     const duration = 10 + Math.random() * 8;
     el.style.animationDuration = duration + 's';
     if (startPos) {
-      el.style.bottom = (Math.random() * 80) + '%';
+      el.style.bottom = (Math.random() * 60 + 20) + '%';
       el.style.animation = 'none';
       el.style.opacity = 0.5 + Math.random() * 0.5;
-      setTimeout(() => {
-        el.style.animation = `floatUp ${duration}s linear forwards`;
-      }, 10);
-    } else {
-      el.style.animationDelay = '0s';
+      void el.offsetHeight;
+      el.style.animation = `floatUp ${duration}s linear forwards`;
     }
     container.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
+    currentElements.push(el);
+    el.addEventListener('animationend', () => {
+      const idx = currentElements.indexOf(el);
+      if (idx > -1) currentElements.splice(idx, 1);
+      el.remove();
+    });
   }
   for (let i = 0; i < 8; i++) createFloat(true);
   setInterval(() => createFloat(false), 4000);
