@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nics!</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f5e6f0; }
+.banner { position: relative; width: 700px; height: 200px; background: linear-gradient(135deg, #f8c8dc, #f5b8cb); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.banner::before, .banner::after { content: ''; position: absolute; border-radius: 50%; }
+.banner::before { width: 8px; height: 8px; background: rgba(255,255,255,0.4); top: 30%; left: 15%; }
+.banner::after { width: 6px; height: 6px; background: rgba(255,255,255,0.3); top: 50%; left: 25%; }
+.title { font-family: 'Georgia', serif; font-size: 48px; font-style: italic; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); text-align: center; line-height: 1.2; }
+.music-note { position: absolute; top: 15px; right: 15px; width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.music-note span { font-size: 20px; }
+.bows { position: absolute; bottom: 15px; display: flex; gap: 8px; }
+.bow { font-size: 18px; }
+.stars { position: absolute; right: 40px; bottom: 40px; display: flex; gap: 5px; }
+.star { font-size: 12px; }
+.sparkles { position: absolute; width: 100%; height: 100%; }
+.sparkle { position: absolute; width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+.sparkle:nth-child(1) { top: 20%; left: 10%; }
+.sparkle:nth-child(2) { top: 40%; left: 20%; }
+.sparkle:nth-child(3) { top: 60%; left: 15%; }
+.sparkle:nth-child(4) { top: 30%; left: 30%; }
+.sparkle:nth-child(5) { top: 70%; left: 25%; }
+.pickleball { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.pickleball::before, .pickleball::after { content: ''; position: absolute; border-radius: 50%; border: 2px dashed rgba(255,182,193,0.4); }
+.pickleball::before { width: 60px; height: 60px; top: 20%; left: 8%; }
+.pickleball::after { width: 45px; height: 45px; bottom: 25%; right: 15%; }
+.pickleball-dot { position: absolute; width: 5px; height: 5px; background: rgba(255,182,193,0.35); border-radius: 50%; }
+.pickleball-dot:nth-child(1) { top: 35%; left: 12%; }
+.pickleball-dot:nth-child(2) { top: 55%; left: 18%; }
+.pickleball-dot:nth-child(3) { top: 25%; right: 20%; }
+.pickleball-dot:nth-child(4) { bottom: 30%; left: 35%; }
+.pickleball-dot:nth-child(5) { top: 45%; right: 30%; }
+.pickleball-dot:nth-child(6) { bottom: 20%; right: 25%; }
+.pickleball-racket { position: absolute; bottom: 10px; left: 10px; font-size: 24px; opacity: 0.15; transform: rotate(-20deg); }
+.court { position: absolute; width: 100%; height: 100%; pointer-events: none; opacity: 0.08; }
+.court svg { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="court">
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Court outline -->
+      <rect x="50" y="10" width="600" height="180" fill="none" stroke="#d4869c" stroke-width="2" rx="2"/>
+      <!-- Net (center horizontal line) -->
+      <line x1="50" y1="100" x2="650" y2="100" stroke="#d4869c" stroke-width="2.5"/>
+      <!-- Center service line -->
+      <line x1="350" y1="10" x2="350" y2="190" stroke="#d4869c" stroke-width="1.5"/>
+      <!-- Non-volley zone (kitchen) lines - top -->
+      <line x1="50" y1="50" x2="650" y2="50" stroke="#d4869c" stroke-width="1.5"/>
+      <!-- Non-volley zone (kitchen) lines - bottom -->
+      <line x1="50" y1="150" x2="650" y2="150" stroke="#d4869c" stroke-width="1.5"/>
+      <!-- Small pickleball -->
+      <circle cx="350" cy="100" r="6" fill="none" stroke="#d4869c" stroke-width="1.5"/>
+      <circle cx="347" cy="97" r="1" fill="#d4869c"/>
+      <circle cx="353" cy="97" r="1" fill="#d4869c"/>
+      <circle cx="350" cy="103" r="1" fill="#d4869c"/>
+      <circle cx="346" cy="101" r="1" fill="#d4869c"/>
+      <circle cx="354" cy="101" r="1" fill="#d4869c"/>
+    </svg>
+  </div>
+  <div class="sparkles">
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+  </div>
+  <div class="title">Happy Birthday,<br>Nics!</div>
+  <div class="bows">
+    <span class="bow">🎀</span>
+    <span class="bow">🎀</span>
+    <span class="bow">🎀</span>
+  </div>
+  <div class="music-note"><span>🎵</span></div>
+  <div class="pickleball">
+    <div class="pickleball-dot"></div>
+    <div class="pickleball-dot"></div>
+    <div class="pickleball-dot"></div>
+    <div class="pickleball-dot"></div>
+    <div class="pickleball-dot"></div>
+    <div class="pickleball-dot"></div>
+  </div>
+  <div class="pickleball-racket">🏓</div>
+  <div class="stars">
+    <span class="star">⭐</span>
+    <span class="star">🌸</span>
+  </div>
+</div>
+</body>
+</html>

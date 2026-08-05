@@ -96,35 +96,6 @@ body {
   100% { transform: translateY(-110vh) rotate(360deg) scale(0.6); opacity: 0; }
 }
 
-/* ── Music Toggle ── */
-.music-toggle {
-  position: fixed;
-  top: 20px; right: 20px;
-  z-index: 1000;
-  background: rgba(255,255,255,0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(255,255,255,0.35);
-  border-radius: 50%;
-  width: 52px; height: 52px;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  font-size: 22px;
-  color: var(--white);
-  box-shadow: var(--shadow-soft);
-  transition-property: background-color, transform, box-shadow;
-  transition-duration: var(--transition-base);
-  transition-timing-function: ease-out;
-}
-.music-toggle:hover {
-  background: rgba(255,255,255,0.35);
-  transform: scale(1.08);
-  box-shadow: var(--shadow-glow);
-}
-.music-toggle:active {
-  transform: scale(0.95);
-}
-
 /* ── Main Content ── */
 .content {
   position: relative;
@@ -203,98 +174,97 @@ body {
   width: 100%;
 }
 
-/* ── Flower Section ── */
+/* ── Flower Garden Section ── */
 .flower-section {
-  margin-top: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.flower-container {
+  margin-top: 40px;
+  width: 100%;
   position: relative;
-  width: 260px; height: 320px;
+  height: 280px;
+  overflow: visible;
 }
 
-/* Stem */
-.stem {
+.flower-garden {
   position: absolute;
-  bottom: 0; left: 50%;
-  width: 4px; height: 0;
-  background: linear-gradient(to top, #388e3c, #81c784);
-  border-radius: 2px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 280px;
+  pointer-events: none;
+}
+
+.garden-flower {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.gf-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   transform: translateX(-50%);
-  animation: growStem 2s ease-out 1s forwards;
+  width: 4px;
+  background: linear-gradient(to top, #2e7d32, #66bb6a);
+  border-radius: 2px;
+  transition: height 1.2s ease-out;
 }
-@keyframes growStem { to { height: 180px; } }
 
-/* Leaves */
-.leaf {
+.gf-leaf {
   position: absolute;
-  width: 32px; height: 16px;
-  background: linear-gradient(135deg, #66bb6a, #43a047);
-  border-radius: 0 50% 50% 0;
   opacity: 0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
-.leaf-left {
-  bottom: 80px; left: 50%;
-  transform: translateX(-30px) rotate(-30deg);
-  animation: showLeaf 0.6s ease-out 2.5s forwards;
-}
-.leaf-right {
-  bottom: 110px; left: 50%;
-  transform: rotate(30deg);
-  border-radius: 50% 0 0 50%;
-  animation: showLeaf 0.6s ease-out 2.8s forwards;
-}
-@keyframes showLeaf { to { opacity: 1; } }
 
-/* Flower Head */
-.flower-head {
+.gf-leaf-l {
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 0 16px 20px;
+  border-color: transparent transparent #66bb6a transparent;
+  border-radius: 0 0 0 50%;
+}
+
+.gf-leaf-r {
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 20px 16px 0;
+  border-color: transparent #81c784 transparent transparent;
+  border-radius: 0 0 50% 0;
+}
+
+.gf-head {
   position: absolute;
-  top: 0; left: 50%;
+  left: 50%;
   transform: translateX(-50%) scale(0);
-  animation: bloomFlower 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) 3s forwards;
-}
-@keyframes bloomFlower { to { transform: translateX(-50%) scale(1); } }
-
-.petal {
-  position: absolute;
-  width: 42px; height: 42px;
-  border-radius: 50% 0 50% 0;
-  opacity: 0.85;
-  transform-origin: center bottom;
-  box-shadow: 0 2px 8px rgba(255,105,180,0.15);
-}
-
-.flower-center {
-  position: absolute;
-  width: 24px; height: 24px;
-  background: radial-gradient(circle at 35% 35%, #fff9c4, #fbc02d);
-  border-radius: 50%;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
+  font-size: 2.8rem;
+  line-height: 1;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  opacity: 0;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.15));
   z-index: 2;
-  box-shadow:
-    0 0 12px rgba(255,215,0,0.5),
-    0 0 24px rgba(255,215,0,0.2);
 }
 
-/* Glow */
+
+
+@keyframes flowerSway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50% { transform: translateX(-50%) rotate(3deg); }
+}
+
 .flower-glow {
   position: absolute;
   top: 50%; left: 50%;
-  width: 220px; height: 220px;
+  width: 300px; height: 300px;
   transform: translate(-50%, -60%);
-  background: radial-gradient(circle, rgba(255,182,193,0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,182,193,0.25) 0%, transparent 70%);
   border-radius: 50%;
   animation: glowPulse 3.5s ease-in-out infinite;
   z-index: -1;
+  pointer-events: none;
 }
 @keyframes glowPulse {
-  0%, 100% { transform: translate(-50%, -60%) scale(1); opacity: 0.4; }
-  50% { transform: translate(-50%, -60%) scale(1.15); opacity: 0.7; }
+  0%, 100% { transform: translate(-50%, -60%) scale(1); opacity: 0.3; }
+  50% { transform: translate(-50%, -60%) scale(1.15); opacity: 0.6; }
 }
 
 /* ── Message Section ── */
@@ -512,18 +482,12 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* ── Petal keyframes ── */
-@keyframes petalSway {
-  0%, 100% { transform: rotate(var(--r)) translateY(0); }
-  50% { transform: rotate(calc(var(--r) + 8deg)) translateY(-3px); }
-}
-
 /* ── Responsive ── */
 @media (max-width: 600px) {
   .hero { padding-top: 6vh; }
   .glass-card { padding: 32px 22px; margin-left: 8px; margin-right: 8px; }
-  .flower-container { width: 200px; height: 260px; }
-  .music-toggle { width: 46px; height: 46px; font-size: 19px; top: 14px; right: 14px; }
+  .flower-section { height: 220px; }
+  .gf-head { font-size: 2.2rem !important; }
   .hidden-message { padding: 32px 24px; }
 }
 
@@ -551,11 +515,9 @@ body {
 <!-- Floating decorations -->
 <div class="floating-decorations" id="floatingDeco" aria-hidden="true"></div>
 
-<!-- Music toggle -->
-<button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Play / Pause Music">🎵</button>
+<!-- Audio -->
 <audio id="bgMusic" loop preload="auto">
-  <!-- Replace the src with your own music file/link -->
-  <source src="birthday-music.mp3" type="audio/mpeg">
+  <source src="nics-birthday/music/Olivia Rodrigo - honeybee (Lyrics).mp3" type="audio/mpeg">
 </audio>
 
 <!-- Main Content -->
@@ -570,18 +532,10 @@ body {
     </div>
   </section>
 
-  <!-- Flower -->
-  <section class="flower-section" aria-label="Animated flower growing">
-    <div class="flower-container">
-      <div class="flower-glow" aria-hidden="true"></div>
-      <div class="flower-head" id="flowerHead">
-        <div class="petal" id="petals"></div>
-        <div class="flower-center"></div>
-      </div>
-      <div class="leaf leaf-left"></div>
-      <div class="leaf leaf-right"></div>
-      <div class="stem"></div>
-    </div>
+  <!-- Flower Garden -->
+  <section class="flower-section" aria-label="Animated flower garden">
+    <div class="flower-glow" aria-hidden="true"></div>
+    <div class="flower-garden" id="flowerGarden"></div>
   </section>
 
   <!-- Message -->
@@ -639,7 +593,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 // ═══════════════════════════════════════════════
 const tapOverlay = document.getElementById('tapOverlay');
 const bgMusic = document.getElementById('bgMusic');
-const musicToggle = document.getElementById('musicToggle');
 let musicStarted = false;
 
 function enterSite() {
@@ -653,20 +606,6 @@ function enterSite() {
 tapOverlay.addEventListener('click', enterSite);
 tapOverlay.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterSite(); }
-});
-
-let musicPlaying = false;
-musicToggle.addEventListener('click', () => {
-  if (musicPlaying) {
-    bgMusic.pause();
-    musicToggle.textContent = '🔇';
-    musicToggle.setAttribute('aria-label', 'Unmute background music');
-  } else {
-    bgMusic.play().then(() => { musicStarted = true; }).catch(() => {});
-    musicToggle.textContent = '🎵';
-    musicToggle.setAttribute('aria-label', 'Mute background music');
-  }
-  musicPlaying = !musicPlaying;
 });
 
 // ═══════════════════════════════════════════════
@@ -752,7 +691,7 @@ musicToggle.addEventListener('click', () => {
 (function() {
   if (prefersReducedMotion) return;
   const container = document.getElementById('floatingDeco');
-  const items = ['💖','🎀','💗','🎈','✨','🌸','💕','🩷','⭐','🤍'];
+  const items = ['💖','🎀','💗','🎈','✨','🌸','💕','🩷','⭐','🤍','🌹','🌷','🌺','🌼','🪻'];
   function createFloat() {
     const el = document.createElement('div');
     el.className = 'float-item';
@@ -769,28 +708,112 @@ musicToggle.addEventListener('click', () => {
 })();
 
 // ═══════════════════════════════════════════════
-//  FLOWER PETALS (dynamic)
+//  FLOWER GARDEN (multiple flowers)
 // ═══════════════════════════════════════════════
 (function() {
-  const head = document.getElementById('flowerHead');
-  const petalCount = 10;
-  const petalColors = ['#FFB6C1','#FF69B4','#FF85A2','#FFC0CB','#FFD1DC','#FF1493'];
-  for (let i = 0; i < petalCount; i++) {
-    const petal = document.createElement('div');
-    petal.className = 'petal';
-    const angle = (360 / petalCount) * i;
-    const dist = 28;
-    const color = petalColors[i % petalColors.length];
-    petal.style.cssText = `
-      background: ${color};
-      top: ${50 - dist * Math.sin(angle * Math.PI / 180)}px;
-      left: ${50 + dist * Math.cos(angle * Math.PI / 180) - 21}px;
-      transform: rotate(${angle}deg);
-      animation: petalSway ${2 + Math.random()}s ease-in-out infinite;
-      --r: ${angle}deg;
+  const garden = document.getElementById('flowerGarden');
+  if (!garden) return;
+
+  const FLOWERS = [
+    { emoji: '🌹', x: 2,  h: 140, scale: 1.0,  delay: 0 },
+    { emoji: '🌷', x: 8,  h: 160, scale: 1.15, delay: 100 },
+    { emoji: '🌺', x: 14, h: 120, scale: 0.9,  delay: 200 },
+    { emoji: '🌼', x: 19, h: 105, scale: 0.75, delay: 350 },
+    { emoji: '🌹', x: 24, h: 155, scale: 1.1,  delay: 150 },
+    { emoji: '🌷', x: 30, h: 170, scale: 1.2,  delay: 50 },
+    { emoji: '🌺', x: 36, h: 130, scale: 0.95, delay: 400 },
+    { emoji: '🪻', x: 40, h: 145, scale: 0.85, delay: 300 },
+    { emoji: '🌹', x: 46, h: 165, scale: 1.15, delay: 120 },
+    { emoji: '🌷', x: 52, h: 135, scale: 1.0,  delay: 280 },
+    { emoji: '🌺', x: 57, h: 150, scale: 1.05, delay: 180 },
+    { emoji: '🪻', x: 61, h: 125, scale: 0.8,  delay: 450 },
+    { emoji: '🌼', x: 66, h: 110, scale: 0.7,  delay: 500 },
+    { emoji: '🌹', x: 72, h: 160, scale: 1.1,  delay: 90 },
+    { emoji: '🌷', x: 78, h: 145, scale: 1.0,  delay: 320 },
+    { emoji: '🌺', x: 83, h: 155, scale: 1.15, delay: 200 },
+    { emoji: '🌼', x: 88, h: 100, scale: 0.7,  delay: 550 },
+    { emoji: '🌹', x: 93, h: 140, scale: 1.05, delay: 250 },
+    { emoji: '🌷', x: 97, h: 130, scale: 0.9,  delay: 380 },
+  ];
+
+  function createFlower(f, i) {
+    const id = 'gf' + i;
+    const wrap = document.createElement('div');
+    wrap.className = 'garden-flower';
+    wrap.id = id;
+    wrap.style.cssText = `
+      left: ${f.x}%;
+      transform: translateX(-50%) scale(${f.scale});
+      z-index: ${Math.round(f.scale * 10)};
     `;
-    head.appendChild(petal);
+
+    const stem = document.createElement('div');
+    stem.className = 'gf-stem';
+    stem.style.height = '0px';
+
+    const leafL = document.createElement('div');
+    leafL.className = 'gf-leaf gf-leaf-l';
+    leafL.style.cssText = `
+      bottom: ${f.h * 0.35}px;
+      left: 50%;
+      transform: translateX(-24px) rotate(-15deg);
+    `;
+
+    const leafR = document.createElement('div');
+    leafR.className = 'gf-leaf gf-leaf-r';
+    leafR.style.cssText = `
+      bottom: ${f.h * 0.45}px;
+      left: 50%;
+      transform: translateX(4px) rotate(15deg);
+    `;
+
+    const head = document.createElement('div');
+    head.className = 'gf-head';
+    head.textContent = f.emoji;
+    head.style.bottom = (f.h - 10) + 'px';
+
+    wrap.appendChild(stem);
+    wrap.appendChild(leafL);
+    wrap.appendChild(leafR);
+    wrap.appendChild(head);
+
+    return { wrap, id, stemH: f.h, delay: f.delay };
   }
+
+  function growFlower(id, stemH, delay) {
+    const wrap = document.getElementById(id);
+    if (!wrap) return;
+
+    const stem = wrap.querySelector('.gf-stem');
+    const leafL = wrap.querySelector('.gf-leaf-l');
+    const leafR = wrap.querySelector('.gf-leaf-r');
+    const head = wrap.querySelector('.gf-head');
+
+    setTimeout(() => { stem.style.height = stemH + 'px'; }, delay);
+
+    setTimeout(() => {
+      leafL.style.opacity = '1';
+      leafL.style.transform = 'translateX(-24px) rotate(-15deg) scale(1)';
+      leafR.style.opacity = '1';
+      leafR.style.transform = 'translateX(4px) rotate(15deg) scale(1)';
+    }, delay + 800);
+
+    setTimeout(() => {
+      head.style.opacity = '1';
+      head.style.transform = 'translateX(-50%) scale(1)';
+    }, delay + 1400);
+
+    setTimeout(() => {
+      wrap.style.animation = 'flowerSway ' + (3 + Math.random() * 2) + 's ease-in-out infinite';
+      wrap.style.animationDelay = (Math.random() * 2) + 's';
+    }, delay + 2200);
+  }
+
+  FLOWERS.forEach((f, i) => {
+    const { wrap, id, stemH, delay } = createFlower(f, i);
+    garden.appendChild(wrap);
+    growFlower(id, stemH, delay);
+  });
 })();
 
 // ═══════════════════════════════════════════════
