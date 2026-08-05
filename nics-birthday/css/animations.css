@@ -307,16 +307,6 @@
     }
 }
 
-/* Flower Sway */
-@keyframes flowerSway {
-    0%, 100% {
-        transform: translateX(-50%) rotate(-2deg);
-    }
-    50% {
-        transform: translateX(-50%) rotate(2deg);
-    }
-}
-
 /* Fade In */
 @keyframes fadeIn {
     from { opacity: 0; }

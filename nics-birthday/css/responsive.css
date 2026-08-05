@@ -27,12 +27,12 @@
         min-height: 160px;
     }
 
-    .flower-container {
-        bottom: 30px;
+    .flower-garden {
+        height: 280px;
     }
 
-    .flower {
-        transform: scale(0.85);
+    .flower-garden > div {
+        transform: translateX(-50%) scale(0.8);
     }
 
     .music-controls {
@@ -150,14 +150,13 @@
         font-size: 1.1rem;
     }
 
-    /* Flower */
-    .flower-container {
-        bottom: 20px;
+    /* Flower Garden */
+    .flower-garden {
+        height: 220px;
     }
 
-    .flower {
-        transform: scale(0.7);
-        transform-origin: bottom center;
+    .flower-garden > div {
+        transform: translateX(-50%) scale(0.55);
     }
 
     /* Floating Decorations */

@@ -570,157 +570,46 @@ body {
     margin-top: 16px;
 }
 
-/* ========== FLOWER CONTAINER ========== */
-.flower-container {
+/* ========== FLOWER GARDEN ========== */
+.flower-garden {
     position: fixed;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 350px;
     z-index: 50;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.flower-garden svg {
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+}
+
+.flower-garden svg text {
     pointer-events: none;
 }
 
-.flower {
-    position: relative;
-    width: 120px;
-    height: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Stem stroke-dash animation handled by JS */
+.stem-anim {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
 }
 
-.flower-pot {
-    position: absolute;
-    bottom: 0;
-    font-size: 2rem;
-    opacity: 0;
-    transition: opacity 0.5s ease;
+/* Gentle sway for bloomed flowers */
+@keyframes flowerSway {
+    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+    50% { transform: translateX(-50%) rotate(2deg); }
 }
 
-.flower-pot.visible {
-    opacity: 1;
+.flower-garden > div {
+    animation: flowerSway 4s ease-in-out infinite;
 }
 
-.flower-stem {
-    position: absolute;
-    bottom: 30px;
-    width: 4px;
-    height: 0;
-    background: linear-gradient(to top, #4CAF50, #8BC34A);
-    border-radius: 2px;
-    transition: height 1.5s ease;
-}
-
-.flower-leaf {
-    position: absolute;
-    width: 24px;
-    height: 12px;
-    background: linear-gradient(135deg, #8BC34A, #4CAF50);
-    border-radius: 50% 0;
-    opacity: 0;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.left-leaf {
-    bottom: 80px;
-    left: 50%;
-    transform: translateX(-100%) rotate(-30deg);
-    transform-origin: right center;
-}
-
-.right-leaf {
-    bottom: 90px;
-    right: 50%;
-    transform: translateX(100%) rotate(30deg);
-    transform-origin: left center;
-}
-
-.flower-leaf.visible {
-    opacity: 1;
-}
-
-.flower-bud {
-    position: absolute;
-    top: 30px;
-    width: 16px;
-    height: 20px;
-    background: linear-gradient(to top, #E91E63, #F06292);
-    border-radius: 50% 50% 30% 30%;
-    opacity: 0;
-    transform: scale(0);
-    transition: all 0.6s ease;
-}
-
-.flower-bud.visible {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.flower-bloom {
-    position: absolute;
-    top: 10px;
-    width: 80px;
-    height: 80px;
-    opacity: 0;
-    transform: scale(0);
-    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.flower-bloom.visible {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.petal {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    background: linear-gradient(135deg, var(--baby-pink), var(--hot-pink));
-    border-radius: 50% 0 50% 50%;
-    left: 50%;
-    top: 50%;
-    transform-origin: 0 0;
-    transform: rotate(calc(var(--i) * 60deg)) translate(-14px, -14px);
-    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
-}
-
-.petal:nth-child(odd) {
-    background: linear-gradient(135deg, var(--hot-pink), var(--rose-gold));
-}
-
-.flower-center {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: radial-gradient(circle, var(--gold), #FFA000);
-    border-radius: 50%;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
-    z-index: 1;
-}
-
-.flower-sparkles {
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    display: flex;
-    justify-content: space-around;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-.flower-sparkles.visible {
-    opacity: 1;
-}
-
-.flower-sparkles span {
-    font-size: 1.2rem;
-    animation: sparkleFloat 1.5s ease-in-out infinite;
-}
+.flower-garden > div:nth-child(2) { animation-delay: 0.5s; }
+.flower-garden > div:nth-child(3) { animation-delay: 1s; }
+.flower-garden > div:nth-child(4) { animation-delay: 1.5s; }
+.flower-garden > div:nth-child(5) { animation-delay: 2s; }
 
 /* ========== FLOATING DECORATIONS ========== */
 .floating-decorations {
